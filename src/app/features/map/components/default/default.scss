@@ -1,0 +1,28 @@
+.map-container {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  background-color: #a7d948;
+  border: 2px solid #333;
+  overflow: hidden;
+}
+
+.entity {
+  position: absolute;
+  transition: transform 0.1s linear;
+  font-size: 20px;
+}
+
+.player {
+  color: blue;
+}
+
+.pokemon {
+  color: orange;
+}
+
+.label {
+  display: block;
+  font-size: 10px;
+  text-align: center;
+}

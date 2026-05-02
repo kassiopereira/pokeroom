@@ -1,0 +1,24 @@
+<div class="map-container">
+  @for (player of playersList(); track player.id) {
+    <div
+      class="entity player"
+      [style.transform]="'translate(' + player.x + 'px,' + player.y + 'px)'"
+    >
+      🧍
+      <span class="label">{{ player.name }}</span>
+    </div>
+  }
+
+  @for (pokemon of pokemonsList(); track pokemon.id) {
+    <div
+      class="entity pokemon"
+      [style.transform]="'translate(' + pokemon.x + 'px,' + pokemon.y + 'px)'"
+    >
+      ⚡
+      <span class="label">{{ pokemon.name }}</span>
+    </div>
+  }
+</div>
+
+<pre>{{ playersList() | json }}</pre>
+<pre>{{ pokemonsList() | json }}</pre>

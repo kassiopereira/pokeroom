@@ -15,27 +15,34 @@ export class SocketService {
   }
 
   onRoomState(): Observable<any> {
-    return new Observable(observer => {
-      this.socket.on('room-state', data => observer.next(data));
+    return new Observable((observer) => {
+      this.socket.on('room-state', (data) => observer.next(data));
     });
   }
 
   onPlayerMoved(): Observable<any> {
-    return new Observable(observer => {
-      this.socket.on('player-moved', data => observer.next(data));
+    return new Observable((observer) => {
+      this.socket.on('player-moved', (data) => observer.next(data));
     });
   }
 
   onUserJoined(): Observable<any> {
-    return new Observable(observer => {
-      this.socket.on('user-joined', data => observer.next(data));
+    return new Observable((observer) => {
+      this.socket.on('user-joined', (data) => observer.next(data));
     });
   }
 
   onUserLeft(): Observable<any> {
-    return new Observable(observer => {
-      this.socket.on('user-left', data => observer.next(data));
+    return new Observable((observer) => {
+      this.socket.on('user-left', (data) => observer.next(data));
     });
   }
 
+  onPokemonSpawned() {
+    return new Observable((observer) => {
+      this.socket.on('pokemon-spawned', (data) => {
+        observer.next(data);
+      });
+    });
+  }
 }
