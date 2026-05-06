@@ -26,6 +26,6 @@ export class Default implements OnInit {
   });
 
   ngOnInit() {
-    this.mapService.init('default-map', { name: 'Kassio' });
+    this.mapService.init('default-map', { name: 'Trainer' });
   }
 }
