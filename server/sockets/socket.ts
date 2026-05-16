@@ -4,7 +4,11 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class SocketService {
-  private socket: Socket = io('http://localhost:3000');
+  private socket = io('http://localhost:3000', {
+    auth: {
+      token: localStorage.getItem('auth_token'),
+    },
+  });
 
   joinRoom(roomId: string, user: any) {
     this.socket.emit('join-room', { roomId, user });

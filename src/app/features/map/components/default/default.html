@@ -11,12 +11,15 @@
 
   @for (pokemon of pokemonsList(); track pokemon.id) {
     <div
-      class="entity pokemon"
-      [style.transform]="'translate(' + pokemon.x + 'px,' + pokemon.y + 'px)'"
-    >
-      ⚡
-      <span class="label">{{ pokemon.name }}</span>
-    </div>
+  class="entity pokemon"
+  [class]="'entity pokemon type-' + pokemon.types"
+  [style.transform]="'translate(' + pokemon.x + 'px,' + pokemon.y + 'px)'"
+>
+  <img [src]="pokemon.sprite">
+  <span class="label">
+    {{ pokemon.name }}
+  </span>
+</div>
   }
 </div>
 

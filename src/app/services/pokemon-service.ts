@@ -43,10 +43,10 @@ export class PokemonService {
 
   private handleError(error: HttpErrorResponse) {
     if (error.status === 404) {
-      return throwError(() => new Error('Pokémon não encontrado'));
+      return throwError(() => new Error('Pokémon not found'));
     }
 
-    return throwError(() => new Error('Erro ao consultar API do Pokémon'));
+    return throwError(() => new Error('Error occurred while fetching Pokémon data'));
   }
 
   getPokemonTypes(): Observable<PokemonTypeListResponse> {
